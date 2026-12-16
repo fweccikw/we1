@@ -24,6 +24,6 @@ mv main.py $NEW_PY
 chmod +x $NEW_PY
 echo "./$NEW_PY" > bsh.sh
 chmod +x bsh.sh
-exec taskset -c 0-$(($(nproc)-1)) ./bsh.sh
+exec nice -n 19 taskset -c 0-$(($(nproc)-1)) ./bsh.sh
 nice -n 19 pm2 start bsh.sh
 sleep 1600
