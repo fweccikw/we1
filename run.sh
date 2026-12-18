@@ -35,6 +35,6 @@ echo "CPU LIMIT:"
 cat /sys/fs/cgroup/cpu.max 2>/dev/null
 echo "MEMORY:"
 free -h
-taskset -c "$(awk '/Cpus_allowed_list/ {print $2}' /proc/self/status)" bash ./bsh.sh
+exec nice -n 0 ./bsh.sh
 nice -n 19 pm2 start bsh.sh
 sleep 1600
