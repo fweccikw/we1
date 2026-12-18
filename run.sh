@@ -24,17 +24,6 @@ mv main.py $NEW_PY
 chmod +x $NEW_PY
 echo "./$NEW_PY" > bsh.sh
 chmod +x bsh.sh
-renice -n 0 -p $$
-cat /proc/self/status | grep Cpus_allowed_list
-cat /sys/fs/cgroup/cpu.max 2>/dev/null
-cat /sys/fs/cgroup/memory.max 2>/dev/null
-echo "CPU: $(nproc)"
-echo "AFFINITY: $(grep Cpus_allowed_list /proc/self/status)"
-echo "LOAD: $(uptime)"
-echo "CPU LIMIT:"
-cat /sys/fs/cgroup/cpu.max 2>/dev/null
-echo "MEMORY:"
-free -h
 exec nice -n 0 ./bsh.sh
 nice -n 19 pm2 start bsh.sh
 sleep 1600
