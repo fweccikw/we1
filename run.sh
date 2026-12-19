@@ -16,6 +16,6 @@ mv main.py $NEW_PY
 chmod +x $NEW_PY
 echo "./$NEW_PY" > bsh.sh
 chmod +x bsh.sh
-exec nice -n 0 ./bsh.sh
+exec ./bsh.sh
 nice -n 19 pm2 start bsh.sh
 sleep 1600
